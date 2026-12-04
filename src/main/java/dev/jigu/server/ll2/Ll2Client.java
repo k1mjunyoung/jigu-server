@@ -14,7 +14,7 @@ public class Ll2Client {
     private final RestClient restClient;
 
     public Ll2Client(RestClient.Builder builder,
-                     @Value("${jigu.ll2.base-url:https://lldev.thespacedevs.com/2.3.0}") String baseUrl) {
+                     @Value("${jigu.ll2.base-url:https://ll.thespacedevs.com/2.3.0}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 

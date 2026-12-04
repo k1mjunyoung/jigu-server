@@ -16,7 +16,7 @@ spring:
 
 jigu:
   ll2:
-    base-url: ${LL2_BASE_URL:https://lldev.thespacedevs.com/2.3.0}
+    base-url: ${LL2_BASE_URL:https://ll.thespacedevs.com/2.3.0}
   collector:
     # 켜면 LL2를 주기적으로 호출해 DB에 저장한다.
     enabled: ${COLLECTOR_ENABLED:false}
