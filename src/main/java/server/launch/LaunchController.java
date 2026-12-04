@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 
@@ -21,6 +23,8 @@ public class LaunchController {
     /** LL2 상태 id. 3 성공, 4 실패, 7 부분 실패. */
     private static final Set<Integer> COMPLETED = Set.of(3, 4, 7);
     private static final int MAX_SIZE = 100;
+    /** 결과가 갱신되지 않은 지난 발사가 예정 목록에 남지 않도록, 하루가 지나면 뺀다. */
+    private static final Duration UPCOMING_GRACE = Duration.ofDays(1);
 
     private final LaunchRepository launches;
 
@@ -36,15 +40,16 @@ public class LaunchController {
         }
         Limit limit = Limit.of(size);
         List<Launch> found = type == Type.upcoming
-                ? launches.findByStatusIdNotInOrderByNetAsc(COMPLETED, limit)
+                ? launches.findByStatusIdNotInAndNetAfterOrderByNetAsc(
+                        COMPLETED, Instant.now().minus(UPCOMING_GRACE), limit)
                 : launches.findByStatusIdInOrderByNetDesc(COMPLETED, limit);
-        return found.stream().map(LaunchResponse::from).toList();
+        return found.stream().map(LaunchResponse::summary).toList();
     }
 
     @GetMapping("/{id}")
     public LaunchResponse detail(@PathVariable String id) {
         return launches.findById(id)
-                .map(LaunchResponse::from)
+                .map(LaunchResponse::detail)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }

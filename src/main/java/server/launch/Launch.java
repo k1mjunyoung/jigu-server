@@ -1,6 +1,7 @@
 package server.launch;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -34,16 +35,28 @@ public class Launch {
     private String netPrecision;
     private Long providerId;
     private String providerName;
+    private String providerAbbrev;
+    private String providerCountryCode;
     private String rocketName;
     private String padName;
+    private Long locationId;
     private String locationName;
     private String missionName;
 
     @Column(columnDefinition = "text")
     private String missionDescription;
 
+    private String missionOrbit;
+
     @Column(length = 1000)
     private String imageUrl;
+
+    // 이미 있는 행에 컬럼을 추가할 수 있도록 null을 허용한다.
+    private Boolean webcastLive;
+
+    @Convert(converter = LaunchDetailsConverter.class)
+    @Column(columnDefinition = "text")
+    private LaunchDetails details;
 
     private Instant sourceUpdatedAt;
     private Instant syncedAt;
@@ -75,12 +88,18 @@ public class Launch {
         netPrecision = s.netPrecision();
         providerId = s.providerId();
         providerName = s.providerName();
+        providerAbbrev = s.providerAbbrev();
+        providerCountryCode = s.providerCountryCode();
         rocketName = s.rocketName();
         padName = s.padName();
+        locationId = s.locationId();
         locationName = s.locationName();
         missionName = s.missionName();
         missionDescription = s.missionDescription();
+        missionOrbit = s.missionOrbit();
         imageUrl = s.imageUrl();
+        webcastLive = s.webcastLive();
+        details = s.details();
         sourceUpdatedAt = s.sourceUpdatedAt();
         syncedAt = now;
     }

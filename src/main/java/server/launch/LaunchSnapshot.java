@@ -12,11 +12,17 @@ public record LaunchSnapshot(
         String netPrecision,
         Long providerId,
         String providerName,
+        String providerAbbrev,
+        String providerCountryCode,
         String rocketName,
         String padName,
+        Long locationId,
         String locationName,
         String missionName,
         String missionDescription,
+        String missionOrbit,
         String imageUrl,
+        boolean webcastLive,
+        LaunchDetails details,
         Instant sourceUpdatedAt) {
 }

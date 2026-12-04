@@ -25,8 +25,9 @@ class LaunchControllerTest {
     @BeforeEach
     void setUp() {
         service.sync(List.of(
-                Snapshots.of("later", 1, "2026-12-20T00:00:00Z"),
-                Snapshots.of("sooner", 2, "2026-12-10T00:00:00Z"),
+                Snapshots.of("later", 1, "2099-12-20T00:00:00Z"),
+                Snapshots.of("sooner", 2, "2099-12-10T00:00:00Z"),
+                Snapshots.of("stale", 1, "2020-01-01T00:00:00Z"),
                 Snapshots.of("done-old", 3, "2026-11-01T00:00:00Z"),
                 Snapshots.of("done-new", 4, "2026-11-30T00:00:00Z")));
     }
@@ -37,7 +38,9 @@ class LaunchControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].id").value("sooner"))
-                .andExpect(jsonPath("$[0].net").value("2026-12-10T00:00:00Z"));
+                .andExpect(jsonPath("$[0].net").value("2099-12-10T00:00:00Z"))
+                .andExpect(jsonPath("$[0].locationId").value(12))
+                .andExpect(jsonPath("$[0].details").doesNotExist());
     }
 
     @Test
@@ -50,7 +53,10 @@ class LaunchControllerTest {
 
     @Test
     void 상세와_오류_응답() throws Exception {
-        mvc.perform(get("/api/launches/sooner")).andExpect(status().isOk());
+        mvc.perform(get("/api/launches/sooner"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.details.videos[0].url").value("https://youtu.be/a"))
+                .andExpect(jsonPath("$.details.timeline[0].label").value("Liftoff"));
         mvc.perform(get("/api/launches/none")).andExpect(status().isNotFound());
         mvc.perform(get("/api/launches").param("size", "101")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/launches").param("type", "wrong")).andExpect(status().isBadRequest());

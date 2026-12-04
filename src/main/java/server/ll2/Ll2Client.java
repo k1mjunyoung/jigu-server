@@ -19,11 +19,11 @@ public class Ll2Client {
     }
 
     public List<LaunchSnapshot> fetchUpcoming(int limit) {
-        return fetch("/launches/upcoming/?limit={limit}", limit);
+        return fetch("/launches/upcoming/?mode=detailed&limit={limit}", limit);
     }
 
     public List<LaunchSnapshot> fetchPrevious(int limit) {
-        return fetch("/launches/previous/?limit={limit}", limit);
+        return fetch("/launches/previous/?mode=detailed&limit={limit}", limit);
     }
 
     private List<LaunchSnapshot> fetch(String path, int limit) {

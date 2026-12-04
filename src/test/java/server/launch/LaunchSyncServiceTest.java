@@ -1,5 +1,6 @@
 package server.launch;
 
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,6 +18,16 @@ class LaunchSyncServiceTest {
     @Autowired LaunchSyncService service;
     @Autowired LaunchRepository launches;
     @Autowired LaunchChangeRepository changes;
+    @Autowired EntityManager entityManager;
+
+    @Test
+    void 상세_값을_저장하고_다시_읽는다() {
+        service.sync(List.of(Snapshots.of("a", 1, "2026-12-10T00:00:00Z")));
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThat(launches.findById("a").orElseThrow().getDetails()).isEqualTo(Snapshots.details());
+    }
 
     @Test
     void 같은_데이터를_다시_수집해도_이력이_쌓이지_않는다() {
