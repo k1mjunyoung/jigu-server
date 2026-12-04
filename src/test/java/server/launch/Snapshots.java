@@ -1,4 +1,4 @@
-package dev.jigu.server.launch;
+package server.launch;
 
 import java.time.Instant;
 

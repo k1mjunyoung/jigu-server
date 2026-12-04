@@ -1,4 +1,4 @@
-package dev.jigu.server.ll2;
+package server.ll2;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;

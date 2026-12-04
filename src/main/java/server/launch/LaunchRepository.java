@@ -1,4 +1,4 @@
-package dev.jigu.server.launch;
+package server.launch;
 
 import org.springframework.data.domain.Limit;
 import org.springframework.data.jpa.repository.JpaRepository;

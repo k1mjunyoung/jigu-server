@@ -1,7 +1,7 @@
-package dev.jigu.server.ll2;
+package server.ll2;
 
-import dev.jigu.server.launch.LaunchSnapshot;
-import dev.jigu.server.launch.LaunchSyncService;
+import server.launch.LaunchSnapshot;
+import server.launch.LaunchSyncService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

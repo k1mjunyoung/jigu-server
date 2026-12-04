@@ -1,6 +1,6 @@
-package dev.jigu.server.ll2;
+package server.ll2;
 
-import dev.jigu.server.launch.LaunchSnapshot;
+import server.launch.LaunchSnapshot;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;

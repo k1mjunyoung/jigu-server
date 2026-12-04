@@ -1,7 +1,7 @@
-package dev.jigu.server.ll2;
+package server.ll2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dev.jigu.server.launch.LaunchSnapshot;
+import server.launch.LaunchSnapshot;
 import org.slf4j.LoggerFactory;
 
 import java.time.Instant;

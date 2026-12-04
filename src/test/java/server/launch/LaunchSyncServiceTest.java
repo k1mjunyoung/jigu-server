@@ -1,4 +1,4 @@
-package dev.jigu.server.launch;
+package server.launch;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
