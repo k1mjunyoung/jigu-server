@@ -1,0 +1,27 @@
+# 이름을 정하지 않으면 폴더 이름(server)이 프로젝트 이름이 되어 같은 서버의 다른 앱과 섞인다.
+name: jigu
+
+services:
+  server:
+    container_name: jigu-server
+    build: .
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      TZ: Asia/Seoul
+    # 포트는 열지 않는다. 같은 네트워크의 nginx가 jigu-server:8080으로 넘긴다.
+    networks:
+      - jigu-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+        reservations:
+          memory: 384M
+    restart: unless-stopped
+
+networks:
+  jigu-net:
+    external: true
