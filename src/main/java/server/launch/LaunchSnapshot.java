@@ -22,6 +22,7 @@ public record LaunchSnapshot(
         String missionDescription,
         String missionOrbit,
         String imageUrl,
+        String thumbnailUrl,
         boolean webcastLive,
         LaunchDetails details,
         Instant sourceUpdatedAt) {

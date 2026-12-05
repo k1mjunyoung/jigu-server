@@ -56,6 +56,7 @@ record Ll2LaunchList(List<Item> results) {
                     mission == null ? null : mission.description(),
                     mission == null || mission.orbit() == null ? null : mission.orbit().name(),
                     image == null ? null : image.url(),
+                    image == null ? null : image.thumbnailUrl(),
                     Boolean.TRUE.equals(webcastLive),
                     details(),
                     lastUpdated);
@@ -112,7 +113,7 @@ record Ll2LaunchList(List<Item> results) {
     record Mission(String name, String description, Named orbit) {
     }
 
-    record Image(@JsonProperty("image_url") String url) {
+    record Image(@JsonProperty("image_url") String url, @JsonProperty("thumbnail_url") String thumbnailUrl) {
     }
 
     record Url(Integer priority, String url, String title, String source, String publisher, Boolean live) {

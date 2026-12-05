@@ -32,6 +32,7 @@ class Ll2ClientTest {
             assertThat(s.locationName()).startsWith("Cape Canaveral");
             assertThat(s.missionName()).isNull();
             assertThat(s.imageUrl()).isEqualTo("https://example.com/a.png");
+            assertThat(s.thumbnailUrl()).isEqualTo("https://example.com/a_thumb.png");
             assertThat(s.providerAbbrev()).isEqualTo("SpX");
             assertThat(s.providerCountryCode()).isEqualTo("US");
             assertThat(s.locationId()).isEqualTo(12L);

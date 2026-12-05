@@ -40,6 +40,7 @@ class LaunchControllerTest {
                 .andExpect(jsonPath("$[0].id").value("sooner"))
                 .andExpect(jsonPath("$[0].net").value("2099-12-10T00:00:00Z"))
                 .andExpect(jsonPath("$[0].locationId").value(12))
+                .andExpect(jsonPath("$[0].thumbnailUrl").value("https://example.com/t.png"))
                 .andExpect(jsonPath("$[0].details").doesNotExist());
     }
 

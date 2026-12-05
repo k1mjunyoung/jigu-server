@@ -38,7 +38,7 @@ class CommentFlowTest {
     @BeforeEach
     void setUp() {
         launches.sync(List.of(new LaunchSnapshot("L1", "Falcon 9", 1, "Go", Instant.parse("2099-01-01T00:00:00Z"),
-                "MIN", null, null, null, null, null, null, null, null, null, null, null, null, false, null, null)));
+                "MIN", null, null, null, null, null, null, null, null, null, null, null, null, null, false, null, null)));
     }
 
     @Test

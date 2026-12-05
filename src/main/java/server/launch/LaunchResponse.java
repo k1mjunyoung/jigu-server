@@ -24,6 +24,7 @@ public record LaunchResponse(
         String missionDescription,
         String missionOrbit,
         String imageUrl,
+        String thumbnailUrl,
         boolean webcastLive,
         Instant updatedAt,
         Instant syncedAt,
@@ -42,7 +43,7 @@ public record LaunchResponse(
                 l.getNetPrecision(), l.getProviderId(), l.getProviderName(), l.getProviderAbbrev(),
                 l.getProviderCountryCode(), l.getRocketName(), l.getPadName(), l.getLocationId(),
                 l.getLocationName(), l.getMissionName(), l.getMissionDescription(), l.getMissionOrbit(),
-                l.getImageUrl(), Boolean.TRUE.equals(l.getWebcastLive()), l.getSourceUpdatedAt(),
+                l.getImageUrl(), l.getThumbnailUrl(), Boolean.TRUE.equals(l.getWebcastLive()), l.getSourceUpdatedAt(),
                 l.getSyncedAt(), details);
     }
 }

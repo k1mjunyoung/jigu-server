@@ -51,6 +51,9 @@ public class Launch {
     @Column(length = 1000)
     private String imageUrl;
 
+    @Column(length = 1000)
+    private String thumbnailUrl;
+
     // 이미 있는 행에 컬럼을 추가할 수 있도록 null을 허용한다.
     private Boolean webcastLive;
 
@@ -98,6 +101,7 @@ public class Launch {
         missionDescription = s.missionDescription();
         missionOrbit = s.missionOrbit();
         imageUrl = s.imageUrl();
+        thumbnailUrl = s.thumbnailUrl();
         webcastLive = s.webcastLive();
         details = s.details();
         sourceUpdatedAt = s.sourceUpdatedAt();

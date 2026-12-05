@@ -5,7 +5,7 @@
    "launch_service_provider": {"id": 121, "name": "SpaceX", "abbrev": "SpX", "country": [{"alpha_2_code": "US"}]},
    "rocket": {"id": 1, "configuration": {"id": 164, "name": "Falcon 9"}},
    "pad": {"id": 80, "name": "SLC-40", "location": {"id": 12, "name": "Cape Canaveral SFS, FL, USA"}},
-   "mission": null, "image": {"image_url": "https://example.com/a.png"},
+   "mission": null, "image": {"image_url": "https://example.com/a.png", "thumbnail_url": "https://example.com/a_thumb.png"},
    "webcast_live": true,
    "vid_urls": [
      {"priority": 9, "url": "https://youtu.be/second", "title": "second", "source": "youtube.com", "publisher": "B", "live": false},
