@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${DB_URL_DEV}
+    username: ${DB_USERNAME_DEV}
+    password: ${DB_PASSWORD_DEV}
+
+jigu:
+  ll2:
+    base-url: ${LL2DEV_BASE_URL}

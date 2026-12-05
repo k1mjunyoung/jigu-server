@@ -14,7 +14,11 @@ public class Ll2Client {
     private final RestClient restClient;
 
     public Ll2Client(RestClient.Builder builder,
-                     @Value("${jigu.ll2.base-url:https://ll.thespacedevs.com/2.3.0}") String baseUrl) {
+                     @Value("${jigu.ll2.base-url}") String baseUrl) {
+        // 빈 값이면 서버는 뜨고 수집만 계속 실패하므로 시작할 때 막는다.
+        if (!baseUrl.startsWith("http")) {
+            throw new IllegalStateException("LL2 주소가 없습니다. LL2_BASE_URL 또는 LL2DEV_BASE_URL을 설정하세요.");
+        }
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 
